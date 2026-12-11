@@ -5,9 +5,6 @@
 	provider = generic
 [credential]
 	helper = manager
-[user]
-	name = Mike Kovacina
-	email = kovacina@orbitalresearch.com
 [column]
 	# layout results in a multi-column format
 #	ui = auto
@@ -69,3 +66,7 @@
 [pull]
 	# pulling does a rebase by default instead of a merge
 	rebase = true
+[include]
+	# machine-local, untracked settings; put [user] name/email here.
+	# included last so it can override anything above.
+	path = ~/.gitconfig.local
