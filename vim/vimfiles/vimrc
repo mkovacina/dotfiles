@@ -42,9 +42,6 @@ set showcmd
 " show row,column coordinates in the status bar
 set ruler
 
-" get backspace to work for windows
-set backspace=2
-
 " don't let words be broken at the end of the screen
 set linebreak
 
@@ -63,9 +60,6 @@ set noerrorbells               " Disable any error bells
 " use a visual notification instead of beeping
 set visualbell                 " Use a visual notification instead of beeping
 
-" jump to the first match in real-time
-set incsearch                  " Jump to the first match in real-time
-
 " case insensitive search, by default
 set ignorecase                 " Case insensitive search, by default.
 
@@ -75,9 +69,6 @@ set smartcase                  " Case-sensitive if there any capital letters
 " Always show the status bar
 set laststatus=2               
 
-" Always show the position of the cursor
-set ruler                      
-
 " Show incomplete commands in the status bar
 " set showcmd                    
 
@@ -86,9 +77,6 @@ set autoindent
 
 " Smart automatic indent
 set cindent                    
-
-" Don't wrap in the middle of a word
-set linebreak                  
 
 " Let individual files specify settings
 set modeline                   
@@ -119,15 +107,6 @@ set title
 " Scan dictionaries for completion as well
 set complete+=k,kspell         
 set completeopt=menuone,longest,preview
-
-" Block movement can go beyond end-of-line
-set virtualedit+=block         
-
-" Enable syntax highlighting
-syntax on 
-
-" load language specific indentation files
-filetype indent on
 
 " Turn filetype on *now*, with extra ftdetect paths added, so vim actually
 " sees them!
