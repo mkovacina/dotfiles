@@ -1,8 +1,6 @@
 # references
 # https://blog.gitbutler.com/how-git-core-devs-configure-git/
 
-[credential "http://reload:3000"]
-	provider = generic
 [credential]
 	helper = manager
 [user]
