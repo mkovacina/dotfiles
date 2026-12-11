@@ -93,8 +93,10 @@ set linebreak
 " Let individual files specify settings
 set modeline                   
 
-" create the directoy....
-silent execute '!mkdir ~/.backup'
+" create the backup directory without shelling out (works on every platform)
+if !isdirectory(expand('~/.backup'))
+	call mkdir(expand('~/.backup'), 'p')
+endif
 
 " Store backup files in ~/vim/tmp
 set backupdir=~/.backup//      
