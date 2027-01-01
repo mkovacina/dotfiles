@@ -1,0 +1,29 @@
+#!/bin/sh
+# link SOURCE TARGET
+#
+# Point TARGET (e.g. ~/.zshrc) at SOURCE in this repo with a symlink, so
+# edits to either are the same file and show up in git. A real file
+# already at TARGET is moved aside to TARGET.pre-dotfiles first (with a
+# timestamp if that name is taken), so nothing is lost.
+
+set -eu
+
+[ $# -eq 2 ] || { echo "usage: $0 SOURCE TARGET" >&2; exit 2; }
+
+src=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
+dst=$2
+
+[ -e "$src" ] || { echo "link: $src does not exist" >&2; exit 1; }
+
+if [ -L "$dst" ]; then
+	rm "$dst"
+elif [ -e "$dst" ]; then
+	bak="$dst.pre-dotfiles"
+	[ -e "$bak" ] && bak="$bak.$(date +%Y%m%d%H%M%S)"
+	mv "$dst" "$bak"
+	echo "saved $dst as $bak"
+fi
+
+mkdir -p "$(dirname "$dst")"
+ln -s "$src" "$dst"
+echo "$dst -> $src"
