@@ -1,0 +1,21 @@
+# ~/.zprofile: read once by login shells, which is what Terminal.app,
+# VS Code's terminal and tmux start. PATH lives here so every shell
+# gets the same one; interactive settings live in ~/.zshrc.
+#
+# Installed from ~/projects/dotfiles (make install-zsh); edit it there.
+
+# keep each PATH entry once, in first-seen order
+typeset -U path
+
+# uv, claude, gh and other user-installed tools
+[[ -f "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
+
+# .NET global tools (e.g. git-credential-manager)
+path+=("$HOME/.dotnet/tools")
+
+# the .NET installer also adds a literal "~/.dotnet/tools" via
+# /etc/paths.d, which never expands; drop it
+path=(${path:#\~/.dotnet/tools})
+
+# machine-specific additions that shouldn't be versioned
+[[ -f "$HOME/.zprofile.local" ]] && . "$HOME/.zprofile.local"

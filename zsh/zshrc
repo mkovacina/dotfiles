@@ -1,0 +1,44 @@
+# ~/.zshrc: interactive shell settings.
+#
+# Installed from ~/projects/dotfiles (make install-zsh); edit it there.
+# Machine-specific settings go in ~/.zshrc.local, which isn't versioned.
+
+# Powerlevel10k instant prompt. Keep this near the top: anything that
+# prints or asks for input must go above it.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# --- oh-my-zsh ---------------------------------------------------------
+
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="powerlevel10k/powerlevel10k"
+plugins=(git)
+
+source "$ZSH/oh-my-zsh.sh"
+
+# --- history -----------------------------------------------------------
+# oh-my-zsh already turns on shared, timestamped history that skips
+# duplicates and lines starting with a space; it only saves 10000 of
+# the 50000 lines it keeps in memory, so save them all.
+
+HISTSIZE=50000
+SAVEHIST=50000
+
+# --- editor ------------------------------------------------------------
+
+export EDITOR=vim
+export VISUAL=vim
+
+# --- aliases -----------------------------------------------------------
+# (none yet; oh-my-zsh's git plugin provides the g* aliases)
+
+# --- prompt ------------------------------------------------------------
+# to change the prompt, run `p10k configure`, then copy ~/.p10k.zsh's
+# changes back into the dotfiles repo if it isn't a symlink
+
+[[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
+
+# --- local -------------------------------------------------------------
+
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
